@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal & Coordinates Calculator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="24" height="24">
+    <h1>Portal Calc</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="convert">Convert</button>
+    <button class="tab" data-tab="distance">Distance</button>
+    <button class="tab" data-tab="waypoints">Waypoints</button>
+  </nav>
+
+  <!-- Convert -->
+  <section id="convert" class="panel active">
+    <div class="dir">
+      <label><input type="radio" name="dir" value="o2n" checked> Overworld → Nether</label>
+      <label><input type="radio" name="dir" value="n2o"> Nether → Overworld</label>
+    </div>
+    <div class="row">
+      <label>X <input type="number" id="cx" placeholder="0"></label>
+      <label>Y <input type="number" id="cy" placeholder="64"></label>
+      <label>Z <input type="number" id="cz" placeholder="0"></label>
+    </div>
+    <div class="result" id="convResult">Enter coordinates to convert.</div>
+    <p class="hint">Build your portal at the result. 1 block in the Nether = 8 blocks in the Overworld. Y stays the same.</p>
+  </section>
+
+  <!-- Distance -->
+  <section id="distance" class="panel">
+    <p class="sub">From</p>
+    <div class="row">
+      <label>X <input type="number" id="ax"></label>
+      <label>Y <input type="number" id="ay"></label>
+      <label>Z <input type="number" id="az"></label>
+    </div>
+    <p class="sub">To</p>
+    <div class="row">
+      <label>X <input type="number" id="bx"></label>
+      <label>Y <input type="number" id="by"></label>
+      <label>Z <input type="number" id="bz"></label>
+    </div>
+    <div class="result" id="distResult">Enter two points.</div>
+  </section>
+
+  <!-- Waypoints -->
+  <section id="waypoints" class="panel">
+    <div class="row wp-form">
+      <input type="text" id="wpName" placeholder="Name (e.g. Base)" maxlength="30">
+      <select id="wpDim">
+        <option value="Overworld">Overworld</option>
+        <option value="Nether">Nether</option>
+        <option value="End">End</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>X <input type="number" id="wx"></label>
+      <label>Y <input type="number" id="wy"></label>
+      <label>Z <input type="number" id="wz"></label>
+    </div>
+    <button id="wpAdd" class="btn">Save waypoint</button>
+    <ul id="wpList"></ul>
+  </section>
+
+  <footer>
+    <a href="https://theminecrftapkdl.com/" target="_blank" rel="noopener">Minecraft guides &amp; updates</a>
+    <span class="disc">Not affiliated with Mojang or Microsoft.</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
