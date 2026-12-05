@@ -2,7 +2,7 @@
 
 A lightweight browser extension that converts Overworld and Nether coordinates, measures distances and saves waypoints for your Minecraft worlds.
 
-![Screenshot](https://raw.githubusercontent.com/YOUR-USERNAME/portal-calc/main/screenshots/screenshot-1.png)
+![Portal Calc screenshot](screenshots/screenshot-1.png)
 
 ## Features
 - **Overworld ↔ Nether converter**: get exact portal coordinates (1 Nether block = 8 Overworld blocks).
