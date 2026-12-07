@@ -11,7 +11,7 @@ A lightweight browser extension that converts Overworld and Nether coordinates, 
 - Works offline, no tracking, only the `storage` permission.
 
 ## Install
-- Microsoft Edge Add-ons: *link coming soon*
+- Microsoft Edge Add-ons: *https://microsoftedge.microsoft.com/addons/detail/portal-calc-minecraft-ne/kamkfocmlbemmmmhknmgmdmiecglmcdg*
 - Firefox Add-ons: *link coming soon*
 - Manual: download the latest release, unzip it, open `chrome://extensions`, turn on **Developer mode** and click **Load unpacked**.
 
