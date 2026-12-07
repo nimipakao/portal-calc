@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Nether Portal & Coordinates Calculator for Minecraft",
+  "name": "Portal Calc: Minecraft Nether Calculator",
   "short_name": "Portal Calc",
   "version": "1.0.0",
   "description": "Convert Overworld and Nether coordinates, measure distances and save waypoints for your Minecraft worlds.",
@@ -21,5 +21,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"]
+  "permissions": [
+    "storage"
+  ]
 }

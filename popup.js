@@ -1,4 +1,11 @@
 const $ = (id) => document.getElementById(id);
+function setResult(el, main, sub) {
+  el.textContent = "";
+  el.append(document.createTextNode(main));
+  const small = document.createElement("small");
+  small.textContent = sub;
+  el.append(small);
+}
 const num = (id) => {
   const v = $(id).value.trim();
   return v === "" ? null : Number(v);
@@ -25,8 +32,7 @@ function convert() {
   const nx = Math.floor(x * f), nz = Math.floor(z * f);
   const ny = y === null ? "~" : y;
   const target = dir === "o2n" ? "Nether" : "Overworld";
-  $("convResult").innerHTML =
-    `${nx}, ${ny}, ${nz}<small>${target} coordinates · click to copy</small>`;
+  setResult($("convResult"), `${nx}, ${ny}, ${nz}`, `${target} coordinates · click to copy`);
   $("convResult").dataset.copy = `${nx} ${ny} ${nz}`;
 }
 ["cx", "cy", "cz"].forEach((id) => $(id).addEventListener("input", convert));
@@ -44,9 +50,8 @@ function distance() {
   const flat = Math.sqrt(dx * dx + dz * dz);
   const full = Math.sqrt(dx * dx + dy * dy + dz * dz);
   const nether = flat / 8;
-  $("distResult").innerHTML =
-    `${Math.round(full)} blocks` +
-    `<small>Horizontal: ${Math.round(flat)} · Via Nether: ~${Math.round(nether)} blocks</small>`;
+  setResult($("distResult"), `${Math.round(full)} blocks`,
+    `Horizontal: ${Math.round(flat)} · Via Nether: ~${Math.round(nether)} blocks`);
   $("distResult").dataset.copy = `${Math.round(full)} blocks`;
 }
 ["ax", "ay", "az", "bx", "by", "bz"].forEach((id) => $(id).addEventListener("input", distance));
@@ -86,9 +91,12 @@ function saveWaypoints(list, cb) {
 function renderWaypoints() {
   loadWaypoints((list) => {
     const ul = $("wpList");
-    ul.innerHTML = "";
+    ul.textContent = "";
     if (!list.length) {
-      ul.innerHTML = '<li class="empty">No waypoints saved yet.</li>';
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "No waypoints saved yet.";
+      ul.append(li);
       return;
     }
     list.forEach((wp, i) => {
